@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queens Academy | Empowering Future Leaders</title>
+    <meta name="description" content="Premier educational institution offering world-class learning experiences with a focus on leadership and academic excellence.">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS & JS Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4a3aff',
+                        secondary: '#6c63ff',
+                        accent: '#ffb74d',
+                        dark: '#1a1a2e',
+                        light: '#f8f9fa'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(74,58,255,0.95) 0%, rgba(108,99,255,0.92) 100%);
+        }
+        .course-card {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        .testimonial-slide {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+        .testimonial-slide:hover {
+            transform: translateY(-4px);
+        }
+        .gallery-item {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        .btn-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(74, 58, 255, 0.3);
+        }
+        .letter-spacing-wide {
+            letter-spacing: 0.05em;
+        }
+        .letter-spacing-wider {
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-800 antialiased">
+    <!-- Header -->
+    <header class="fixed w-full bg-white shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">Q</div>
+                    <span class="ml-3 text-xl font-semibold text-dark">Queens Academy</span>
+                </a>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-dark hover:text-primary transition">Home</a>
+                    <a href="#about" class="text-dark hover:text-primary transition">About</a>
+                    <a href="#courses" class="text-dark hover:text-primary transition">Courses</a>
+                    <a href="#why-us" class="text-dark hover:text-primary transition">Why Us</a>
+                    <a href="#contact" class="text-dark hover:text-primary transition">Contact</a>
+                </nav>
+                
+                <div class="hidden md:block">
+                    <a href="#contact" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition">Enroll Now</a>
+                </div>
+                
+                <button class="md:hidden focus:outline-none" id="menu-toggle">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden mt-4 pb-4" id="mobile-menu">
+                <a href="#home" class="block py-2 text-dark hover:text-primary transition">Home</a>
+                <a href="#about" class="block py-2 text-dark hover:text-primary transition">About</a>
+                <a href="#courses" class="block py-2 text-dark hover:text-primary transition">Courses</a>
+                <a href="#why-us" class="block py-2 text-dark hover:text-primary transition">Why Us</a>
+                <a href="#contact" class="block py-2 text-dark hover:text-primary transition">Contact</a>
+                <a href="#contact" class="mt-2 inline-block bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition">Enroll Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-40 md:pt-36 md:pb-56 flex items-center justify-center" style="background-image: url('http://static.photos/education/1200x630/10'); background-size: cover; background-position: center;">
+        <div class="hero-gradient absolute inset-0"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-8 leading-tight tracking-tight">Empowering <span class="text-accent">Future Leaders</span></h1>
+                <p class="text-xl text-white opacity-90 mb-10 max-w-2xl mx-auto leading-relaxed">Queens Academy provides world-class education that nurtures intellectual curiosity, critical thinking, and leadership skills for tomorrow's challenges.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="#courses" class="bg-white text-primary px-10 py-4 rounded-full font-medium hover:bg-opacity-90 transition btn-hover text-lg">Explore Courses</a>
+                    <a href="#contact" class="bg-accent text-dark px-10 py-4 rounded-full font-medium hover:bg-opacity-90 transition btn-hover text-lg">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6 tracking-tight">About <span class="text-primary">Queens Academy</span></h2>
+                <div class="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <img src="http://static.photos/education/640x360/15" alt="Students learning" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <h3 class="text-2xl font-semibold text-dark mb-4">Our Vision</h3>
+                    <p class="text-gray-600 mb-6">To be a premier institution that transforms students into globally competent leaders through innovative education and character development.</p>
+                    
+                    <h3 class="text-2xl font-semibold text-dark mb-4">Our Mission</h3>
+                    <p class="text-gray-600 mb-6">We are committed to providing an exceptional learning environment that fosters intellectual growth, creativity, and ethical leadership.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i data-feather="award" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-dark">Accredited</h4>
+                                <p class="text-sm text-gray-500">Internationally recognized</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i data-feather="users" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-dark">Expert Faculty</h4>
+                                <p class="text-sm text-gray-500">Industry professionals</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i data-feather="globe" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-dark">Global Network</h4>
+                                <p class="text-sm text-gray-500">Worldwide partnerships</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i data-feather="book" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-dark">Modern Curriculum</h4>
+                                <p class="text-sm text-gray-500">Future-focused learning</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6 tracking-tight">Our <span class="text-primary">Courses</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">Comprehensive programs designed to meet the demands of the modern world</p>
+                <div class="w-24 h-1.5 bg-primary mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden course-card transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 bg-primary flex items-center justify-center">
+                        <i data-feather="code" class="text-white w-12 h-12"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-dark mb-2">Computer Science</h3>
+                        <p class="text-gray-600 mb-4">Master programming, algorithms, and software development with our comprehensive CS program.</p>
+                        <a href="#" class="text-primary font-medium hover:underline flex items-center">
+                            Learn more <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Course 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden course-card transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 bg-secondary flex items-center justify-center">
+                        <i data-feather="briefcase" class="text-white w-12 h-12"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-dark mb-2">Business Administration</h3>
+                        <p class="text-gray-600 mb-4">Develop leadership and management skills for the corporate world and entrepreneurship.</p>
+                        <a href="#" class="text-primary font-medium hover:underline flex items-center">
+                            Learn more <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden course-card transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 bg-accent flex items-center justify-center">
+                        <i data-feather="activity" class="text-dark w-12 h-12"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-dark mb-2">Biomedical Sciences</h3>
+                        <p class="text-gray-600 mb-4">Explore human biology, disease mechanisms, and medical research methodologies.</p>
+                        <a href="#" class="text-primary font-medium hover:underline flex items-center">
+                            Learn more <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#" class="inline-block bg-primary text-white px-8 py-3 rounded-full font-medium hover:bg-secondary transition">
+                    View All Courses
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6 tracking-tight">Why Choose <span class="text-primary">Queens Academy</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">Discover what makes us different and how we can help you achieve your academic goals</p>
+                <div class="w-24 h-1.5 bg-primary mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="user-check" class="text-primary w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Experienced Faculty</h3>
+                    <p class="text-gray-600">Our instructors are industry experts with years of teaching and professional experience.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="monitor" class="text-primary w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Modern Facilities</h3>
+                    <p class="text-gray-600">State-of-the-art labs and learning spaces equipped with the latest technology.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="book-open" class="text-primary w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Personalized Learning</h3>
+                    <p class="text-gray-600">Tailored educational approaches to match individual learning styles and pace.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="globe" class="text-primary w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Global Perspective</h3>
+                    <p class="text-gray-600">Curriculum designed with international standards and multicultural awareness.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="briefcase" class="text-primary w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Career Support</h3>
+                    <p class="text-gray-600">Dedicated career services to help students transition into the professional world.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-14 h-14 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mb-6">
+                        <i data-feather="award" class="text-primary w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Proven Results</h3>
+                    <p class="text-gray-600">Consistent track record of student success in academics and beyond.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-24 bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="students-count">0</div>
+                    <div class="text-lg opacity-90">Students Enrolled</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="courses-count">0</div>
+                    <div class="text-lg opacity-90">Courses Offered</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="success-rate">0</div>
+                    <div class="text-lg opacity-90">Success Rate</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl md:text-5xl font-bold mb-2" id="faculty-count">0</div>
+                    <div class="text-lg opacity-90">Expert Faculty</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6 tracking-tight">What Our <span class="text-primary">Students Say</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">Hear from our community about their experiences at Queens Academy</p>
+                <div class="w-24 h-1.5 bg-primary mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="swiper-container testimonial-slider" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="bg-white p-8 rounded-xl shadow-md testimonial-slide">
+                            <div class="flex items-center mb-6">
+                                <img src="http://static.photos/people/200x200/1" alt="Student" class="w-16 h-16 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold text-dark">Sarah Johnson</h4>
+                                    <p class="text-gray-500">Computer Science, 2022</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"The faculty at Queens Academy goes above and beyond to ensure students understand complex concepts. The hands-on projects prepared me exceptionally well for my current role at a tech startup."</p>
+                            <div class="flex mt-4">
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="bg-white p-8 rounded-xl shadow-md testimonial-slide">
+                            <div class="flex items-center mb-6">
+                                <img src="http://static.photos/people/200x200/2" alt="Student" class="w-16 h-16 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold text-dark">Michael Chen</h4>
+                                    <p class="text-gray-500">Business Administration, 2021</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"The global perspective I gained at Queens Academy has been invaluable in my international business career. The case study approach and networking opportunities were particularly beneficial."</p>
+                            <div class="flex mt-4">
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="swiper-slide">
+                        <div class="bg-white p-8 rounded-xl shadow-md testimonial-slide">
+                            <div class="flex items-center mb-6">
+                                <img src="http://static.photos/people/200x200/3" alt="Parent" class="w-16 h-16 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-semibold text-dark">David Wilson</h4>
+                                    <p class="text-gray-500">Parent</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"As a parent, I've been impressed with the individual attention my daughter receives. The faculty genuinely cares about student development, both academically and personally."</p>
+                            <div class="flex mt-4">
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                                <i data-feather="star" class="text-yellow-400 w-5 h-5 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6 tracking-tight">Campus <span class="text-primary">Life</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">Explore our vibrant campus community through these moments</p>
+                <div class="w-24 h-1.5 bg-primary mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <img src="http://static.photos/education/640x360/20" alt="Campus" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <img src="http://static.photos/education/640x360/21" alt="Classroom" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <img src="http://static.photos/education/640x360/22" alt="Library" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <img src="http://static.photos/education/640x360/23" alt="Lab" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+                    <img src="http://static.photos/education/640x360/24" alt="Sports" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="600">
+                    <img src="http://static.photos/education/640x360/25" alt="Event" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="700">
+                    <img src="http://static.photos/education/640x360/26" alt="Graduation" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="800">
+                    <img src="http://static.photos/education/640x360/27" alt="Study group" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#" class="inline-block bg-primary text-white px-8 py-3 rounded-full font-medium hover:bg-secondary transition">
+                    View More Photos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6 tracking-tight">Contact <span class="text-primary">Us</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">Have questions? We're here to help guide you through the enrollment process</p>
+                <div class="w-24 h-1.5 bg-primary mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <form class="bg-white p-8 rounded-xl shadow-md">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Your Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-4 rounded-lg font-medium hover:bg-secondary transition btn-hover text-lg">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="bg-white p-8 rounded-xl shadow-md h-full">
+                        <h3 class="text-2xl font-semibold text-dark mb-6">Get In Touch</h3>
+                        
+                        <div class="flex items-start mb-8">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i data-feather="map-pin" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-dark mb-1">Our Location</h4>
+                                <p class="text-gray-600">123 Education Avenue, Academic District, NY 10001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-8">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i data-feather="mail" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-dark mb-1">Email Us</h4>
+                                <p class="text-gray-600">admissions@queensacademy.edu</p>
+                                <p class="text-gray-600">info@queensacademy.edu</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-8">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i data-feather="phone" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-dark mb-1">Call Us</h4>
+                                <p class="text-gray-600">+1 (555) 123-4567 (Admissions)</p>
+                                <p class="text-gray-600">+1 (555) 987-6543 (General)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12">
+                            <h4 class="font-medium text-dark mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-gray-100 p-3 rounded-full hover:bg-primary hover:text-white transition">
+                                    <i data-feather="facebook" class="w-5 h-5"></i>
+                                </a>
+                                <a href="#" class="bg-gray-100 p-3 rounded-full hover:bg-primary hover:text-white transition">
+                                    <i data-feather="twitter" class="w-5 h-5"></i>
+                                </a>
+                                <a href="#" class="bg-gray-100 p-3 rounded-full hover:bg-primary hover:text-white transition">
+                                    <i data-feather="instagram" class="w-5 h-5"></i>
+                                </a>
+                                <a href="#" class="bg-gray-100 p-3 rounded-full hover:bg-primary hover:text-white transition">
+                                    <i data-feather="linkedin" class="w-5 h-5"></i>
+                                </a>
+                                <a href="#" class="bg-gray-100 p-3 rounded-full hover:bg-primary hover:text-white transition">
+                                    <i data-feather="youtube" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <div class="h-96 w-full bg-gray-200">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2152091790357!2d-73.98784492423923!3d40.74844097138952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1712345678901!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <a href="#" class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">Q</div>
+                        <span class="ml-3 text-xl font-semibold">Queens Academy</span>
+                    </a>
+                    <p class="text-gray-400">Empowering future leaders through excellence in education since 1995.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#courses" class="text-gray-400 hover:text-white transition">Courses</a></li>
+                        <li><a href="#why-us" class="text-gray-400 hover:text-white transition">Why Choose Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Courses</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Computer Science</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Business Administration</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Biomedical Sciences</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Engineering</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Humanities</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and news.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-dark">
+                        <button type="submit" class="bg-primary px-4 py-2 rounded-r-lg hover:bg-secondary transition">
+                            <i data-feather="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-16 pt-12 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400">© 2023 Queens Academy. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Mobile Menu Toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('#students-count, #courses-count, #success-rate, #faculty-count');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = counter.id === 'students-count' ? 2500 : 
+                              counter.id === 'courses-count' ? 45 : 
+                              counter.id === 'success-rate' ? 95 : 
+                              120;
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target + (counter.id === 'success-rate' ? '%' : '+');
+                }
+            });
+        }
+        
+        // Initialize counter when stats section is in view
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateCounters();
+                observer.unobserve(entries[0].target);
+            }
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('section.bg-primary'));
+        
+        // Initialize Testimonial Slider
+        new Swiper('.testimonial-slider', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            }
+        });
+    </script>
+</body>
+</html>
